@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ATELIER MEN - contemporary menswear in Pakistan.">
+  <title>ATELIER MEN | Defined by Style</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">Free delivery on orders over PKR 10,000 &nbsp;|&nbsp; 7-day easy returns</div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#home" class="logo">ATELIER MEN</a>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#shop" data-filter="all">New Arrivals</a>
+      <a href="#best-sellers">Best Sellers</a>
+      <a href="#shop" data-filter="sale">Sale</a>
+    </nav>
+    <div class="icons">
+      <button id="wishlist-btn" aria-label="Open wishlist">&#9825; <span id="wish-count">0</span></button>
+      <button id="cart-btn" aria-label="Open bag">&#128717; <span id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SLIDER (changes every 5 seconds) -->
+    <section id="home" class="slider">
+      <div class="slide active" style="--bg:#2c302d; background-image:url('images/slide1.jpg')">
+        <div class="slide-text">
+          <h1>Elevate your everyday.</h1>
+          <p>Contemporary essentials. Timeless expression.</p>
+          <a href="#shop" class="btn light">Shop now</a>
+        </div>
+      </div>
+      <div class="slide" style="--bg:#3a3f4a; background-image:url('images/slide2.jpg')">
+        <div class="slide-text">
+          <h1>The new standard.</h1>
+          <p>Heavyweight denim, brushed cotton and tailored outerwear.</p>
+          <a href="#shop" class="btn light" data-filter="Jeans">Shop denim</a>
+        </div>
+      </div>
+      <div class="slide" style="--bg:#5a4a3a; background-image:url('images/slide3.jpg')">
+        <div class="slide-text">
+          <h1>Season sale.</h1>
+          <p>Selected shirts, jeans and jackets at reduced prices.</p>
+          <a href="#shop" class="btn light" data-filter="sale">Shop sale</a>
+        </div>
+      </div>
+      <button class="arrow prev" id="prev" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow next" id="next" aria-label="Next slide">&#8250;</button>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- SHOP BY CATEGORY -->
+    <section class="section">
+      <h2>Shop by category</h2>
+      <div class="cats">
+        <a href="#shop" data-filter="Shirts">Shirts</a>
+        <a href="#shop" data-filter="Jeans">Jeans</a>
+        <a href="#shop" data-filter="Jackets">Jackets</a>
+        <a href="#shop" data-filter="T-shirts">T-shirts</a>
+      </div>
+    </section>
+
+    <!-- SHOP: search + filters + products -->
+    <section id="shop" class="section">
+      <h2>Shop</h2>
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search products...">
+        <select id="category">
+          <option value="all">All categories</option>
+          <option value="Shirts">Shirts</option>
+          <option value="Jeans">Jeans</option>
+          <option value="Jackets">Jackets</option>
+          <option value="T-shirts">T-shirts</option>
+          <option value="sale">Sale</option>
+        </select>
+        <select id="sort">
+          <option value="default">Sort: Newest</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+        </select>
+      </div>
+      <div id="products" class="grid"></div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+      <h2>The new standard.</h2>
+      <p>Heavyweight denim, brushed cotton and tailored outerwear for the season ahead.</p>
+      <a href="#shop" class="btn" data-filter="all">Explore collection</a>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section id="best-sellers" class="section">
+      <h2>Best sellers</h2>
+      <div id="best-grid" class="grid"></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="section newsletter">
+      <h2>Join the list</h2>
+      <p>New drops and private sales, straight to your inbox.</p>
+      <form id="news-form">
+        <input type="email" id="news-email" placeholder="Your email" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p id="news-msg"></p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <h3>ATELIER MEN</h3>
+      <p>Defined by style.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <p>About: we make modern menswear.</p>
+      <p>Contact: hello@ateliermen.pk</p>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <p>Free delivery over PKR 10,000</p>
+      <p>7-day easy returns</p>
+    </div>
+    <p class="copy">&copy; 2026 ATELIER MEN. University project demo.</p>
+  </footer>
+
+  <!-- DARK BACKGROUND BEHIND DRAWERS -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside id="cart" class="drawer">
+    <div class="drawer-top"><h3>Your bag</h3><button class="close" aria-label="Close">&times;</button></div>
+    <div id="cart-items"></div>
+    <p class="total">Total: <strong id="cart-total">PKR 0</strong></p>
+    <button id="checkout-btn" class="btn">Checkout</button>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside id="wishlist" class="drawer">
+    <div class="drawer-top"><h3>Wishlist</h3><button class="close" aria-label="Close">&times;</button></div>
+    <div id="wish-items"></div>
+  </aside>
+
+  <!-- CHECKOUT POPUP -->
+  <div id="checkout" class="modal">
+    <form id="checkout-form">
+      <h3>Checkout</h3>
+      <input type="text" id="c-name" placeholder="Full name" required>
+      <input type="tel" id="c-phone" placeholder="Phone (03XXXXXXXXX)" pattern="03[0-9]{9}" required>
+      <textarea id="c-address" placeholder="Delivery address" required></textarea>
+      <p>Payment: Cash on Delivery</p>
+      <button class="btn" type="submit">Place order</button>
+      <button type="button" class="link" id="checkout-cancel">Cancel</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
