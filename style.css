@@ -1,145 +1,561 @@
-/* ---------- BASIC SETUP ---------- */
-:root {
-  --bg: #fbfaf8;      /* page background */
-  --ink: #161616;     /* text and dark areas */
-  --muted: #77746d;   /* grey text */
-  --line: #e3e0d9;    /* thin lines */
-  --sand: #efebe4;    /* light section background */
-  --camel: #8c6f47;   /* accent color */
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-body { font-family: "Jost", "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; font-size: 16px; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--camel); outline-offset: 2px; }
+/* ==========================================================
+   ATELIER MEN - simple style.css (beginner version)
+   Format:  selector { property: value; }
+   Rang: kaala #111, safed #fff, halka grey #f5f3ef, accent #8c6f47
+   ========================================================== */
 
-/* ---------- TOP BAR + HEADER ---------- */
-.topbar { background: var(--ink); color: #fff; text-align: center; font-size: 13px; letter-spacing: .5px; padding: 8px 12px; }
-.header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 0 32px; height: 68px; }
-.nav { order: 1; display: flex; gap: 24px; white-space: nowrap; }
-.logo { order: 2; font-size: 22px; font-weight: 600; letter-spacing: 4px; white-space: nowrap; }
-.icons { order: 3; display: flex; justify-content: flex-end; gap: 6px; }
-.nav a { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; padding: 4px 0; border-bottom: 1px solid transparent; }
-.nav a:hover { border-color: var(--ink); }
-.icons button { background: none; border: none; font-size: 20px; padding: 6px 8px; }
-.icons span { font-size: 12px; background: var(--ink); color: #fff; border-radius: 10px; padding: 1px 6px; vertical-align: middle; }
-
-/* ---------- BUTTONS ---------- */
-.btn { display: inline-block; background: var(--ink); color: #fff; border: 1px solid var(--ink); padding: 13px 30px;
-  font-size: 13px; text-transform: uppercase; letter-spacing: 2px; transition: background .2s, color .2s; }
-.btn:hover { background: #fff; color: var(--ink); }
-.btn.light { background: #fff; color: var(--ink); border-color: #fff; }
-.btn.light:hover { background: transparent; color: #fff; }
-.link { background: none; border: none; text-decoration: underline; color: var(--muted); }
-
-/* ---------- SLIDER ---------- */
-.slider { position: relative; height: min(76vh, 620px); overflow: hidden; background: var(--ink); }
-.slide { position: absolute; inset: 0; background-color: var(--bg); background-size: cover; background-position: center;
-  opacity: 0; transition: opacity 1s; display: flex; align-items: flex-end; }
-.slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 60%); }
-.slide.active { opacity: 1; z-index: 1; }
-.slide-text { position: relative; color: #fff; padding: 0 32px 90px; max-width: 640px; }
-.slide-text h1 { font-size: clamp(34px, 6vw, 68px); font-weight: 500; line-height: 1.05; text-transform: uppercase; letter-spacing: 2px; }
-.slide-text p { margin: 14px 0 26px; font-size: 18px; }
-.arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; background: none; border: none; color: #fff; font-size: 54px; line-height: 1; padding: 10px 18px; }
-.prev { left: 6px; } .next { right: 6px; }
-.dots { position: absolute; bottom: 28px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: 10px; }
-.dots button { width: 34px; height: 3px; border: none; background: rgba(255,255,255,.45); padding: 0; }
-.dots button.on { background: #fff; }
-
-/* ---------- SECTIONS ---------- */
-.section { padding: 72px 32px; max-width: 1280px; margin: 0 auto; }
-.section h2 { font-size: 26px; font-weight: 500; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 28px; text-align: center; }
-
-/* category tiles */
-.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.cats a { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; padding: 22px; color: #fff; font-size: 18px; text-transform: uppercase; letter-spacing: 3px; transition: filter .3s; }
-.cats a:hover { filter: brightness(1.15); }
-.cats a:nth-child(1) { background: linear-gradient(to top, rgba(0,0,0,.5), transparent), #6f7d74; }
-.cats a:nth-child(2) { background: linear-gradient(to top, rgba(0,0,0,.5), transparent), #46536b; }
-.cats a:nth-child(3) { background: linear-gradient(to top, rgba(0,0,0,.5), transparent), #5b534a; }
-.cats a:nth-child(4) { background: linear-gradient(to top, rgba(0,0,0,.5), transparent), #8f8576; }
-
-/* search + filter bar */
-.controls { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
-.controls input, .controls select { padding: 10px 4px; border: none; border-bottom: 1px solid var(--ink); background: transparent; border-radius: 0; }
-.controls input { flex: 1; min-width: 200px; }
-
-/* ---------- PRODUCT CARDS ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 36px 20px; }
-.pic { position: relative; aspect-ratio: 3 / 4; background: #888; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.card:hover .pic img { transform: scale(1.04); }
-.letter { font-size: 90px; font-weight: 500; color: rgba(255,255,255,.35); }
-.tag { position: absolute; top: 12px; left: 12px; z-index: 1; background: var(--camel); color: #fff; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 10px; }
-.heart { position: absolute; top: 10px; right: 10px; z-index: 1; background: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 17px; }
-.info { padding-top: 14px; }
-.info h3 { font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
-.cat { color: var(--muted); font-size: 14px; }
-.price { margin: 6px 0 12px; font-weight: 500; }
-.old { color: var(--muted); text-decoration: line-through; margin-left: 8px; font-weight: 400; font-size: 14px; }
-.size { width: 100%; padding: 9px 8px; margin-bottom: 8px; border: 1px solid var(--line); background: #fff; border-radius: 0; }
-.info .btn { width: 100%; padding: 11px; }
-
-/* ---------- BANNER + NEWSLETTER ---------- */
-.banner { background: var(--sand); text-align: center; padding: 90px 24px; }
-.banner h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 500; }
-.banner p { margin: 14px auto 28px; max-width: 480px; color: var(--muted); }
-.newsletter { text-align: center; }
-.newsletter h2 { margin-bottom: 10px; }
-.newsletter p { color: var(--muted); }
-.newsletter form { display: flex; justify-content: center; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-.newsletter input { padding: 12px 4px; border: none; border-bottom: 1px solid var(--ink); background: transparent; min-width: 280px; border-radius: 0; }
-#news-msg { margin-top: 14px; color: var(--camel); }
-
-/* ---------- FOOTER ---------- */
-.footer { background: var(--ink); color: #b9b6ae; padding: 56px 32px 28px; display: flex; flex-wrap: wrap; gap: 48px 80px; }
-.footer h3 { color: #fff; letter-spacing: 5px; margin-bottom: 8px; font-weight: 600; }
-.footer h4 { color: #fff; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; font-weight: 500; }
-.footer p { font-size: 15px; }
-.footer .copy { width: 100%; font-size: 13px; border-top: 1px solid #333; padding-top: 20px; }
-
-/* ---------- BAG + WISHLIST PANELS ---------- */
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; z-index: 20; }
-.overlay.show { display: block; }
-.drawer { position: fixed; top: 0; right: -440px; width: min(420px, 100%); height: 100%; background: var(--bg); z-index: 30; padding: 24px; overflow-y: auto; transition: right .3s; display: flex; flex-direction: column; }
-.drawer.open { right: 0; }
-.drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.drawer-top h3 { text-transform: uppercase; letter-spacing: 3px; font-weight: 500; font-size: 18px; }
-.close { background: none; border: none; font-size: 32px; }
-.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.row small { color: var(--muted); display: block; }
-.qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-.qty button { width: 26px; height: 26px; border: 1px solid var(--ink); background: none; }
-.remove { background: none; border: none; color: var(--muted); text-decoration: underline; font-size: 14px; }
-.total { margin: 18px 0; font-size: 18px; display: flex; justify-content: space-between; }
-.empty { color: var(--muted); padding: 20px 0; }
-
-/* ---------- CHECKOUT POPUP ---------- */
-.modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
-.modal.show { display: flex; }
-.modal form { background: var(--bg); padding: 30px; width: min(440px, 100%); display: flex; flex-direction: column; gap: 14px; }
-.modal h3 { text-transform: uppercase; letter-spacing: 3px; font-weight: 500; }
-.modal input, .modal textarea { padding: 11px; border: 1px solid var(--line); background: #fff; border-radius: 0; }
-
-/* ---------- SMALLER SCREENS: logo + icons on top row, menu on second row ---------- */
-@media (max-width: 1100px) {
-  .header { grid-template-columns: 1fr auto; height: auto; padding: 10px 20px 0; }
-  .logo { order: 1; }
-  .icons { order: 2; }
-  .nav { order: 3; grid-column: 1 / -1; gap: 24px; overflow-x: auto; padding: 10px 0 12px; }
+/* ---------- 1. SAB CHEEZON KA RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* width mein padding bhi shamil */
 }
 
-/* ---------- MOBILE ---------- */
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #111;
+}
+
+a {
+  color: #111;
+  text-decoration: none;    /* link ki underline hatao */
+}
+
+button {
+  cursor: pointer;          /* mouse par haath ka nishan */
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- 2. TOP BAR ---------- */
+.topbar {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px;
+}
+
+/* ---------- 3. HEADER (logo, menu, icons ek line mein) ---------- */
+.header {
+  display: flex;                     /* teeno cheezein ek line mein */
+  justify-content: space-between;    /* beech mein barabar jagah */
+  align-items: center;               /* upar-neeche beech mein */
+  padding: 15px 30px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;                  /* scroll par upar chipka rahe */
+  top: 0;
+  z-index: 10;                       /* baaki cheezon ke upar rahe */
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.nav a {
+  margin: 0 12px;
+  font-size: 14px;
+  text-transform: uppercase;         /* bade letters */
+}
+
+.nav a:hover {
+  color: #8c6f47;                    /* mouse upar aaye to rang badle */
+}
+
+.icons button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  margin-left: 8px;
+}
+
+.icons span {
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 10px;               /* gol kinare */
+}
+
+/* ---------- 4. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  padding: 12px 28px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+.btn.light {                         /* slider wale safed button */
+  background: #fff;
+  color: #111;
+  border: 1px solid #fff;
+}
+
+.btn.light:hover {
+  background: transparent;
+  color: #fff;
+}
+
+.link {                              /* Cancel wala button */
+  background: none;
+  border: none;
+  text-decoration: underline;
+  color: #777;
+}
+
+/* ---------- 5. SLIDER ---------- */
+.slider {
+  position: relative;                /* andar ki cheezein isi ke hisab se rakhein */
+  height: 500px;
+  overflow: hidden;
+  background: #222;
+}
+
+.slide {
+  position: absolute;                /* teeno slides ek ke upar ek */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;            /* photo poori slide par phaile */
+  background-position: center;
+  opacity: 0;                        /* shuru mein nazar na aaye */
+  transition: opacity 1s;            /* 1 second mein halke se badle */
+  display: flex;
+  align-items: flex-end;             /* text neeche */
+}
+
+.slide.active {
+  opacity: 1;                        /* JS "active" lagaye to nazar aaye */
+}
+
+/* har slide ka apna rang (photo na ho to ye dikhega) */
+.slide:nth-child(1) { background-color: #2c302d; }
+.slide:nth-child(2) { background-color: #3a3f4a; }
+.slide:nth-child(3) { background-color: #5a4a3a; }
+
+.slide-text {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);    /* halka kaala parda taake text saaf dikhe */
+  padding: 30px;
+  margin: 0 0 60px 30px;
+  max-width: 500px;
+}
+
+.slide-text h1 {
+  font-size: 40px;
+  text-transform: uppercase;
+}
+
+.slide-text p {
+  margin: 10px 0 20px;
+}
+
+.arrow {
+  position: absolute;
+  top: 45%;
+  z-index: 2;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 50px;
+  padding: 10px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.dots {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
+
+.dots button {
+  width: 30px;
+  height: 4px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0 5px;
+}
+
+.dots button.on {
+  background: #fff;
+}
+
+/* ---------- 6. SECTIONS ---------- */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;                    /* beech mein */
+  padding: 60px 30px;
+}
+
+.section h2 {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+/* ---------- 7. CATEGORY TILES (4 khane) ---------- */
+.cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);   /* 4 barabar columns */
+  gap: 15px;
+}
+
+.cats a {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.cats a:nth-child(1) { background: #6f7d74; }
+.cats a:nth-child(2) { background: #46536b; }
+.cats a:nth-child(3) { background: #5b534a; }
+.cats a:nth-child(4) { background: #8f8576; }
+
+.cats a:hover {
+  opacity: 0.85;
+}
+
+/* ---------- 8. SEARCH AUR DROPDOWNS ---------- */
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.controls input {
+  flex: 1;                           /* bachi hui poori jagah le */
+}
+
+.controls input,
+.controls select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+/* ---------- 9. PRODUCT CARDS ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.pic {
+  position: relative;
+  height: 320px;
+  background: #888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter {
+  font-size: 80px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.pic img {
+  position: absolute;                /* photo poori jagah bhar de */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  background: #8c6f47;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 10px;
+}
+
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+}
+
+.info {
+  padding-top: 12px;
+}
+
+.info h3 {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.cat {
+  color: #777;
+  font-size: 14px;
+}
+
+.price {
+  margin: 6px 0 10px;
+  font-weight: bold;
+}
+
+.old {
+  color: #777;
+  text-decoration: line-through;     /* beech se line (purani qeemat) */
+  margin-left: 8px;
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.size {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.info .btn {
+  width: 100%;
+}
+
+/* ---------- 10. BANNER AUR NEWSLETTER ---------- */
+.banner {
+  background: #efebe4;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.banner h2 {
+  font-size: 36px;
+  text-transform: uppercase;
+}
+
+.banner p {
+  margin: 12px 0 25px;
+  color: #555;
+}
+
+.newsletter {
+  text-align: center;
+}
+
+.newsletter p {
+  color: #555;
+}
+
+.newsletter form {
+  margin-top: 20px;
+}
+
+.newsletter input {
+  padding: 12px;
+  width: 280px;
+  border: 1px solid #ccc;
+}
+
+#news-msg {
+  margin-top: 12px;
+  color: #8c6f47;
+}
+
+/* ---------- 11. FOOTER ---------- */
+.footer {
+  background: #111;
+  color: #bbb;
+  padding: 40px 30px 20px;
+  display: flex;
+  flex-wrap: wrap;                   /* jagah kam ho to neeche aa jaye */
+  gap: 40px;
+}
+
+.footer h3,
+.footer h4 {
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.footer .copy {
+  width: 100%;
+  font-size: 13px;
+  border-top: 1px solid #333;
+  padding-top: 15px;
+}
+
+/* ---------- 12. BAG AUR WISHLIST PANELS ---------- */
+.overlay {                           /* kaala parda */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;                     /* shuru mein chhupa */
+  z-index: 20;
+}
+
+.overlay.show {
+  display: block;                    /* JS "show" lagaye to nazar aaye */
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -420px;                     /* screen ke bahar chhupa */
+  width: 400px;
+  max-width: 100%;
+  height: 100%;
+  background: #fff;
+  z-index: 30;
+  padding: 20px;
+  overflow-y: auto;
+  transition: right 0.3s;
+}
+
+.drawer.open {
+  right: 0;                          /* JS "open" lagaye to andar aaye */
+}
+
+.drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 30px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.row small {
+  display: block;
+  color: #777;
+}
+
+.qty {
+  margin-top: 8px;
+}
+
+.qty button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #111;
+  background: none;
+}
+
+.qty span {
+  margin: 0 8px;
+}
+
+.remove {
+  background: none;
+  border: none;
+  color: #777;
+  text-decoration: underline;
+}
+
+.total {
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.empty {
+  color: #777;
+  padding: 20px 0;
+}
+
+/* ---------- 13. CHECKOUT POPUP ---------- */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;                     /* shuru mein chhupa */
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+.modal.show {
+  display: flex;                     /* JS "show" lagaye to nazar aaye */
+}
+
+.modal form {
+  background: #fff;
+  padding: 30px;
+  width: 420px;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;            /* cheezein upar se neeche */
+  gap: 12px;
+}
+
+.modal input,
+.modal textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+/* ---------- 14. CHHOTI SCREEN (phone / tablet) ---------- */
 @media (max-width: 800px) {
-  .section { padding: 48px 16px; }
-  .slide-text { padding: 0 20px 80px; }
-  .arrow { font-size: 40px; padding: 6px 10px; }
-  .footer { padding: 40px 20px 24px; gap: 28px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; scroll-behavior: auto !important; }
+  .header {
+    flex-wrap: wrap;                 /* menu neeche aa jaye */
+    gap: 10px;
+  }
+  .nav a {
+    margin: 0 8px 0 0;
+  }
+  .cats,
+  .grid {
+    grid-template-columns: repeat(2, 1fr);   /* 4 ki jagah 2 columns */
+  }
+  .slider {
+    height: 420px;
+  }
+  .slide-text h1 {
+    font-size: 28px;
+  }
+  .section {
+    padding: 40px 15px;
+  }
 }
